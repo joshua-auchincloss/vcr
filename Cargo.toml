@@ -1,0 +1,77 @@
+[workspace]
+resolver = "2"
+members = ["vcr", "vcr-macros"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+description = "Visual Cassette Recorder - TUI snapshot testing framework for Ratatui applications"
+authors = ["Joshua Auchincloss <joshua.auchincloss@proton.me>"]
+keywords = ["testing", "tui", "ratatui", "snapshot", "e2e"]
+categories = ["development-tools::testing", "command-line-utilities"]
+repository = "https://github.com/joshua-auchincloss/vcr"
+homepage = "https://joshua-auchincloss.github.io/vcr"
+documentation = "https://docs.rs/vcr"
+
+[workspace.dependencies]
+# Internal
+vcr-macros = { path = "vcr-macros" }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# TUI framework
+ratatui = { version = "0.30" }
+crossterm = { version = "0.29", features = ["event-stream"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+
+# Date/Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging
+tracing = { version = "0.1" }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = { version = "2.0" }
+
+# Testing utilities
+tempfile = { version = "3" }
+insta = { version = "1.46", features = ["yaml"] }
+inventory = { version = "0.3" }
+test-case = { version = "3" }
+paste = { version = "1" }
+
+# Schema/Reporting
+schemars = { version = "1.2", features = ["chrono04"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+indicatif = { version = "0.18" }
+console = { version = "0.16" }
+
+# Browser backend (optional)
+portable-pty = { version = "0.9" }
+axum = { version = "0.8", features = ["ws"] }
+axum-extra = { version = "0.10", features = ["typed-header"] }
+tower-http = { version = "0.6", features = ["cors"] }
+base64 = { version = "0.22" }
+futures-util = { version = "0.3" }
+tokio-tungstenite = { version = "0.28" }
+vt100 = { version = "0.16" }
+webbrowser = { version = "1.0" }
+
+# Recording (optional)
+chromiumoxide = { version = "0.8", default-features = false, features = ["tokio-runtime"] }
+
+# Proc-macro deps (vcr-macros)
+syn = { version = "2.0", features = ["full"] }
+quote = { version = "1.0" }
+proc-macro2 = { version = "1.0" }
+convert_case = { version = "0.6" }
